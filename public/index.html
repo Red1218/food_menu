@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Garden – Order Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <span class="logo">Spice Garden</span>
+      <button id="cart-btn" class="cart-btn" aria-label="Open cart">🛒 Cart <span id="cart-count">0</span></button>
+    </div>
+    <h1>Order your favourites</h1>
+    <p>Fresh food, made with love — delivered to your door</p>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="menu"><p>Loading menu…</p></main>
+
+  <!-- Cart drawer -->
+  <aside id="cart" class="drawer" aria-label="Your cart">
+    <div class="drawer-head">
+      <h2>Your Cart</h2>
+      <button class="close" data-close="cart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-total">Total: <b id="cart-total">₹0</b></div>
+    <button id="checkout-btn" class="primary wide">Proceed to Checkout</button>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div id="checkout" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <form id="checkout-form" class="modal-box">
+      <div class="drawer-head">
+        <h2 id="checkout-title">Checkout</h2>
+        <button type="button" class="close" data-close="checkout" aria-label="Close checkout">✕</button>
+      </div>
+
+      <h3>Delivery details</h3>
+      <label>Full name <input name="name" required></label>
+      <label>Phone (10 digits) <input name="phone" required pattern="\d{10}" inputmode="numeric" maxlength="10"></label>
+      <label>Address <textarea name="address" rows="2" required></textarea></label>
+
+      <h3>Payment</h3>
+      <div class="pay-methods">
+        <label><input type="radio" name="payment_method" value="UPI" checked> UPI</label>
+        <label><input type="radio" name="payment_method" value="Card"> Card</label>
+        <label><input type="radio" name="payment_method" value="Cash"> Cash on Delivery</label>
+      </div>
+
+      <div id="pay-UPI" class="pay-fields">
+        <label>UPI ID <input id="upi" placeholder="name@bank"></label>
+      </div>
+      <div id="pay-Card" class="pay-fields">
+        <label>Card number <input id="card-no" inputmode="numeric" maxlength="19" placeholder="4111 1111 1111 1111"></label>
+        <div class="row">
+          <label>Expiry <input id="card-exp" placeholder="MM/YY" maxlength="5"></label>
+          <label>CVV <input id="card-cvv" type="password" inputmode="numeric" maxlength="3"></label>
+        </div>
+      </div>
+      <p class="demo-note">Demo payment — no real money is charged and card details are never saved.</p>
+
+      <p id="checkout-error" class="error" role="alert"></p>
+      <button id="pay-btn" type="submit" class="primary wide">Pay ₹0</button>
+    </form>
+  </div>
+
+  <!-- Success modal -->
+  <div id="success" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box center">
+      <div class="tick">✓</div>
+      <h2>Order placed!</h2>
+      <p id="success-text"></p>
+      <button class="primary" data-close="success">Back to menu</button>
+    </div>
+  </div>
+
+  <div id="overlay"></div>
+
+  <footer>
+    <p>📍 12 Main Road, Your City &nbsp;|&nbsp; 📞 +91 98765 43210</p>
+    <p>Open daily: 11:00 AM – 11:00 PM</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

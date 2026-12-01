@@ -1,0 +1,3 @@
+# Created automatically from schema.sql; holds customer names, phones and addresses from orders
+restaurant.db
+__pycache__/
